@@ -1,0 +1,9 @@
+SELECT incident_type,
+       COUNT(*) AS claims,
+       ROUND(AVG(total_claim_amount), 0) AS avg_claim,
+       ROUND(AVG(injury_claim), 0) AS avg_injury,
+       ROUND(AVG(property_claim), 0) AS avg_property,
+       ROUND(AVG(vehicle_claim), 0) AS avg_vehicle
+FROM claims
+GROUP BY incident_type
+ORDER BY avg_claim DESC;

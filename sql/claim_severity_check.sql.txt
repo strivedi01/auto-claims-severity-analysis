@@ -1,0 +1,6 @@
+SELECT COUNT(*) AS total_rows,
+       SUM(CASE WHEN injury_claim + property_claim + vehicle_claim = total_claim_amount
+                THEN 1 ELSE 0 END) AS matching_rows,
+       SUM(CASE WHEN injury_claim + property_claim + vehicle_claim <> total_claim_amount
+                THEN 1 ELSE 0 END) AS mismatched_rows
+FROM claims;

@@ -1,0 +1,23 @@
+-- 1. Average and median total claim by incident type
+SELECT incident_type,
+       COUNT(*) AS claims,
+       ROUND(AVG(total_claim_amount), 0) AS avg_claim
+FROM claims
+GROUP BY incident_type
+ORDER BY avg_claim DESC;
+
+-- 2. Claim mix by collision type
+SELECT collision_type,
+       ROUND(AVG(injury_claim), 0)   AS avg_injury,
+       ROUND(AVG(property_claim), 0) AS avg_property,
+       ROUND(AVG(vehicle_claim), 0)  AS avg_vehicle
+FROM claims
+GROUP BY collision_type;
+
+-- 3. Fraud rate by incident severity
+SELECT incident_severity,
+       COUNT(*) AS claims,
+       ROUND(100.0 * SUM(CASE WHEN fraud_reported = 'Y' THEN 1 ELSE 0 END) / COUNT(*), 1) AS fraud_pct
+FROM claims
+GROUP BY incident_severity
+ORDER BY fraud_pct DESC;
